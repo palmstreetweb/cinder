@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), sans-serif;
+  --font-serif: var(--font-serif), serif;
+
+  --color-bg: var(--bg);
+  --color-bg-section: var(--bg-section);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-on-accent: var(--on-accent);
+  --color-bronze: #B38E5D;
+  --color-bronze-dark: #403221;
+}
+
+:root {
+  /* Moody Soot and Ember Theme */
+  --bg: #0A0A0A; /* Volcanic soot black */
+  --bg-section: #141414; /* Textured charcoal grey */
+  --accent: #FF5A1F; /* Glowing ember orange */
+  --accent-hover: #E0430E; /* Deep burning red-orange */
+  --ink: #F5F5F0; /* Clean bone white */
+  --ink-muted: #9E9E96; /* Ash/slag grey */
+  --on-accent: #0A0A0A; /* High contrast black on embers */
+}
+
+/* Base resets & styles */
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom focus ring for accessibility compliance */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Custom selection styling */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Entry animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-glow {
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+/* Custom rustic typography utilities */
+.text-spaced-caps {
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.border-bronze-glow {
+  border-color: rgba(179, 142, 93, 0.2);
+}
+
+.border-bronze-glow:hover {
+  border-color: rgba(179, 142, 93, 0.6);
+}
+
+/* Soft atmospheric glowing backgrounds */
+.ambient-ember-glow {
+  background: radial-gradient(circle at center, rgba(255, 90, 31, 0.08) 0%, transparent 70%);
+}
+
+/* Reduced motion settings */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
